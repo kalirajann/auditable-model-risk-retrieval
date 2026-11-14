@@ -4,6 +4,8 @@
 __pycache__/
 .ipynb_checkpoints/
 results/cache/
+results/week4/cache/
+results/week4/*_candidate_features.joblib
 tmp/
 output/
 *.pyc

@@ -1,0 +1,15 @@
+feature,mean_abs_shap
+dense_reciprocal_rank,0.11694483785341324
+model_id_match,0.1109711937304524
+lexical_reciprocal_rank,0.07000356522245416
+document_type_hint,0.06375098161451448
+token_overlap,0.05389432100978644
+lexical_similarity,0.04423724383080271
+effective_on_question_date,0.04161661247519954
+recency_score,0.03176479849967607
+dense_similarity,0.014146192103209212
+document_length_log,0.00889662015044684
+current_document,0.003730306472768876
+authority_score,0.0019910097443300084
+superseded_document,0.0015135842007567531
+approved_document,0.0005888591369412596

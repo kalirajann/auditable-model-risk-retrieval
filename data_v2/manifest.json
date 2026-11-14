@@ -1,0 +1,40 @@
+{
+  "dataset_name": "Auditable Model Risk Evidence Benchmark",
+  "version": "2.0.0",
+  "generated_by": "build_dataset_v2.py",
+  "synthetic": true,
+  "files": {
+    "data_v2/documents.jsonl": {
+      "sha256": "d5d154b6e04b87a76ac23c92c2d59f666b78d6ce76acfccd7ca3b50f73cc1d08",
+      "bytes": 1441244
+    },
+    "data_v2/questions.jsonl": {
+      "sha256": "5e0e7e7109a62d439fba793c7542ab37850c04cffbf2fd0200eb0ac86b9d01e7",
+      "bytes": 7324832
+    },
+    "data_v2/facts.json": {
+      "sha256": "ff228272d91f43603d8e4fb0121f4496ec4b3c8d358a750da7a8dcb42613419e",
+      "bytes": 170573
+    },
+    "data_v2/source_registry.json": {
+      "sha256": "c0d41178b2448eff634fab3ef85d8fbeddaf245801b8664d2c8675cabd29b1ac",
+      "bytes": 1670
+    },
+    "data_v2/validation_report.json": {
+      "sha256": "2a2db5806a1d2cec48dc3008db029f3141108f18f6961ab9111dc53b5ce12911",
+      "bytes": 711
+    },
+    "data_v2/splits/questions_train.jsonl": {
+      "sha256": "5362a558cc5e5e0e11f5a3ca7fc8b440b99ebcadcb818901c48f94483851d7cd",
+      "bytes": 5121914
+    },
+    "data_v2/splits/questions_development.jsonl": {
+      "sha256": "13147d19fc81b9fb37d5538ecf4a3fb1566aadbad90b32e57c79517b750f9e15",
+      "bytes": 1107801
+    },
+    "data_v2/splits/questions_test.jsonl": {
+      "sha256": "1d57e4f52005228759caaf89fb7df1479f4cc5134cf8371053abf74b016a1b76",
+      "bytes": 1095117
+    }
+  }
+}

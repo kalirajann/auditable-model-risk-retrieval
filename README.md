@@ -1,6 +1,6 @@
 # Auditable Long-Memory Retrieval for Bank Model Risk Management
 
-This repository contains the executable Week 3 baseline for the MSAI 699 capstone project. It evaluates whether a local retrieval-and-answering system can find the right banking model-risk evidence, respect document versions and dates, resolve conflicts, cite its evidence, and abstain when the corpus does not support an answer.
+This repository contains the executable Week 3 baseline and Week 4 model-optimization exercise for the MSAI 699 capstone project. It evaluates whether a local retrieval-and-answering system can find the right banking model-risk evidence, respect document versions and dates, resolve conflicts, cite its evidence, and abstain when the corpus does not support an answer.
 
 The final report is available at [`deliverables/MSAI699_Week3_Model_Selection_Tuning_Explainability_Kalirajan_Natarajan.pdf`](deliverables/MSAI699_Week3_Model_Selection_Tuning_Explainability_Kalirajan_Natarajan.pdf). A browser-friendly results summary is available at [`localhost_view/index.html`](localhost_view/index.html).
 
@@ -82,6 +82,34 @@ All five notebooks are stored with executed outputs. The test split remains froz
 | Optuna-tuned ranker | 1.0000 | 0.9792 | 0.2917 | 0.9583 |
 
 The local Qwen reader achieved 1.0000 abstention accuracy, 0.9583 citation hit rate on answerable questions, and 1.0000 retrieval-grounded citation rate. These are development results, not final test estimates. The tuned ranker improves MRR substantially but gives up a small amount of Recall@5 relative to dense retrieval; that tradeoff is retained rather than hidden.
+
+## Week 4 optimization exercise (AMREB v2)
+
+The expanded benchmark contains 1,440 synthetic documents and 10,800 questions across 120 model scenarios. Scenario-level splitting produces 7,560 training, 1,620 development, and 1,620 reserved test questions. A two-stage candidate pipeline avoids a 15.5-million-row full cross join. Optuna tunes only the random-forest feature ranker; the Nomic embedding model and Qwen reader remain fixed.
+
+| Development system | Recall@5 | MRR |
+|---|---:|---:|
+| TF-IDF | 0.8819 | 0.6449 |
+| Nomic dense | 0.9540 | 0.7387 |
+| Optuna random forest | 1.0000 | 0.9988 |
+
+Candidate classification results were accuracy 0.9964, precision 0.8924, recall 0.9990, F1 0.9427, and PR-AUC 0.9983. Accuracy is secondary because candidate pairs remain imbalanced. The primary decision measures are retrieval Recall@5 and MRR. These are held-out development results on synthetic scenarios; the final test set was not accessed.
+
+Week 4 artifacts:
+
+- `notebooks/06_expanded_dataset_validation.ipynb`
+- `notebooks/07_optuna_feature_ranker_optimization.ipynb`
+- `notebooks/08_shap_fairness_efficiency_qa.ipynb`
+- `results/week4/experiment_summary.json` and `results/week4/qa_report.json`
+- `screenshots/week4/` for notebook and chart evidence
+
+Reproduce the expanded dataset and optimization with:
+
+```bash
+python3 build_dataset_v2.py
+python3 run_week4_optimization.py
+python3 create_week4_notebooks.py
+```
 
 ## Reproducible environment
 

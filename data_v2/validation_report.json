@@ -1,0 +1,35 @@
+{
+  "valid": true,
+  "errors": [],
+  "counts": {
+    "documents": 1440,
+    "questions": 10800,
+    "splits": {
+      "train": 7560,
+      "development": 1620,
+      "test": 1620
+    },
+    "categories": {
+      "direct_retrieval": 2160,
+      "cross_document_synthesis": 2160,
+      "temporal_update": 2160,
+      "conflicting_evidence": 2160,
+      "unanswerable_abstention": 2160
+    },
+    "families": {
+      "RCD": 1800,
+      "CTF": 1800,
+      "AML": 1800,
+      "MDP": 1800,
+      "LST": 1800,
+      "MVR": 1800
+    },
+    "scenarios": 120
+  },
+  "design_checks": {
+    "unique_document_ids": true,
+    "unique_question_ids": true,
+    "scenario_split_isolation": true,
+    "test_reserved": true
+  }
+}

@@ -1,0 +1,4 @@
+system,Recall@5,MRR
+TF-IDF,0.881944,0.644869
+Nomic dense,0.953961,0.738709
+Optuna RF,1.0,0.998843

@@ -1,0 +1,12 @@
+dimension,group,recall_at_5,mrr,hit_rate_at_5
+base_family,AML,1.0,1.0,1.0
+base_family,CTF,1.0,1.0,1.0
+base_family,LST,1.0,0.997685,1.0
+base_family,MDP,1.0,0.99537,1.0
+base_family,MVR,1.0,1.0,1.0
+base_family,RCD,1.0,1.0,1.0
+category,conflicting_evidence,1.0,0.99537,1.0
+category,cross_document_synthesis,1.0,1.0,1.0
+category,direct_retrieval,1.0,1.0,1.0
+category,temporal_update,1.0,1.0,1.0
+category,unanswerable_abstention,,,

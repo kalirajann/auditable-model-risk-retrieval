@@ -1,0 +1,129 @@
+{
+  "dataset": {
+    "version": "2.0.0",
+    "documents": 1440,
+    "questions": 10800,
+    "train_questions": 7560,
+    "development_questions": 1620,
+    "test_questions_accessed": 0
+  },
+  "models": {
+    "embedding": "nomic-embed-text:latest",
+    "reader_unchanged": "qwen3.5:9b-q4_K_M",
+    "optimized_component": "RandomForest feature ranker"
+  },
+  "candidate_rows": {
+    "train": 300837,
+    "development": 64761
+  },
+  "baseline_metrics": {
+    "dense": {
+      "hit_rate_at_5": 0.991512,
+      "recall_at_5": 0.953961,
+      "precision_at_5": 0.279938,
+      "mean_reciprocal_rank": 0.738709,
+      "answerable_questions": 1296,
+      "unanswerable_questions_excluded_from_retrieval_metrics": 324,
+      "by_category": {
+        "direct_retrieval": {
+          "questions": 324,
+          "hit_rate_at_5": 0.981481
+        },
+        "cross_document_synthesis": {
+          "questions": 324,
+          "hit_rate_at_5": 1.0
+        },
+        "temporal_update": {
+          "questions": 324,
+          "hit_rate_at_5": 1.0
+        },
+        "conflicting_evidence": {
+          "questions": 324,
+          "hit_rate_at_5": 0.984568
+        },
+        "unanswerable_abstention": {
+          "questions": 324,
+          "hit_rate_at_5": null
+        }
+      }
+    },
+    "tfidf": {
+      "hit_rate_at_5": 0.923611,
+      "recall_at_5": 0.881944,
+      "precision_at_5": 0.265278,
+      "mean_reciprocal_rank": 0.644869,
+      "answerable_questions": 1296,
+      "unanswerable_questions_excluded_from_retrieval_metrics": 324,
+      "by_category": {
+        "direct_retrieval": {
+          "questions": 324,
+          "hit_rate_at_5": 0.722222
+        },
+        "cross_document_synthesis": {
+          "questions": 324,
+          "hit_rate_at_5": 1.0
+        },
+        "temporal_update": {
+          "questions": 324,
+          "hit_rate_at_5": 1.0
+        },
+        "conflicting_evidence": {
+          "questions": 324,
+          "hit_rate_at_5": 0.972222
+        },
+        "unanswerable_abstention": {
+          "questions": 324,
+          "hit_rate_at_5": null
+        }
+      }
+    }
+  },
+  "optimized_retrieval_metrics": {
+    "hit_rate_at_5": 1.0,
+    "recall_at_5": 1.0,
+    "precision_at_5": 0.297222,
+    "mean_reciprocal_rank": 0.998843,
+    "answerable_questions": 1296,
+    "unanswerable_questions_excluded_from_retrieval_metrics": 324,
+    "by_category": {
+      "direct_retrieval": {
+        "questions": 324,
+        "hit_rate_at_5": 1.0
+      },
+      "cross_document_synthesis": {
+        "questions": 324,
+        "hit_rate_at_5": 1.0
+      },
+      "temporal_update": {
+        "questions": 324,
+        "hit_rate_at_5": 1.0
+      },
+      "conflicting_evidence": {
+        "questions": 324,
+        "hit_rate_at_5": 1.0
+      },
+      "unanswerable_abstention": {
+        "questions": 324,
+        "hit_rate_at_5": null
+      }
+    }
+  },
+  "candidate_classification_metrics": {
+    "accuracy": 0.9963867142261547,
+    "precision": 0.8923933209647495,
+    "recall": 0.9989615784008308,
+    "f1": 0.9426751592356688,
+    "pr_auc": 0.9983368651904709
+  },
+  "best_params": {
+    "n_estimators": 180,
+    "max_depth": 16,
+    "min_samples_leaf": 4,
+    "max_features": 0.6
+  },
+  "best_optuna_objective": 3.9799379999999998,
+  "development_scoring_seconds": 0.03951808298006654,
+  "milliseconds_per_question": 0.024393878382757122,
+  "runtime_seconds": 160.1062837499776,
+  "interpretation": "Candidate-level accuracy is secondary because negatives dominate; retrieval Recall@5 and MRR are primary."
+}
