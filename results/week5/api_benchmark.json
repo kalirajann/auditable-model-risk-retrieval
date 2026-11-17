@@ -1,0 +1,32 @@
+{
+  "run_type": "local_week5_deployment_benchmark",
+  "base_url": "http://127.0.0.1:8000",
+  "retrieval_concurrency": 4,
+  "retrieval": {
+    "requests": 20,
+    "success_rate": 1.0,
+    "mean_seconds": 0.1112,
+    "median_seconds": 0.0524,
+    "p95_seconds": 0.3784,
+    "min_seconds": 0.0311,
+    "max_seconds": 0.3784,
+    "wall_seconds": 0.5704,
+    "throughput_requests_per_second": 35.0604
+  },
+  "grounded_reader": {
+    "requests": 3,
+    "success_rate": 1.0,
+    "mean_seconds": 4.5564,
+    "median_seconds": 4.7095,
+    "p95_seconds": 5.6071,
+    "min_seconds": 3.3527,
+    "max_seconds": 5.6071,
+    "wall_seconds": 13.6701,
+    "throughput_requests_per_second": 0.2195
+  },
+  "limitations": [
+    "Local single-machine results are not Azure capacity estimates.",
+    "The Ollama model was warm before measurement.",
+    "Development examples were used; the reserved test split was not accessed."
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "date": "2026-11-17",
+  "scope": "Week 5 local API integration and Azure deployment readiness",
+  "checks": {
+    "api_unit_tests": {
+      "status": "PASS",
+      "tests": 5,
+      "failures": 0
+    },
+    "swagger_http_200": true,
+    "health_reports_required_ollama_models": true,
+    "grounded_query_returns_answer_and_citations": true,
+    "reserved_test_split_not_accessed": true,
+    "docker_image_build": "PASS",
+    "container_health_check": "PASS",
+    "container_model_backed_retrieval": "PASS",
+    "reference_urls_verified_http_200": 5,
+    "screenshots_created": 2
+  },
+  "benchmark": {
+    "retrieval_requests": 20,
+    "retrieval_concurrency": 4,
+    "retrieval_success_rate": 1.0,
+    "retrieval_mean_seconds": 0.1112,
+    "retrieval_p95_seconds": 0.3784,
+    "retrieval_throughput_requests_per_second": 35.0604,
+    "grounded_reader_requests": 3,
+    "grounded_reader_success_rate": 1.0,
+    "grounded_reader_mean_seconds": 4.5564,
+    "grounded_reader_p95_seconds": 5.6071
+  },
+  "limitations": [
+    "All benchmark records are synthetic.",
+    "Local warm-model results are not Azure capacity estimates.",
+    "Authentication and document-level authorization are assigned to the proposed Azure control plane and are not enabled on the localhost classroom prototype.",
+    "The final test split remains reserved."
+  ]
+}

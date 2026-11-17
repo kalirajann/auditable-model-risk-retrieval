@@ -2,6 +2,26 @@
 
 This repository contains the executable Week 3 baseline and Week 4 model-optimization exercise for the MSAI 699 capstone project. It evaluates whether a local retrieval-and-answering system can find the right banking model-risk evidence, respect document versions and dates, resolve conflicts, cite its evidence, and abstain when the corpus does not support an answer.
 
+## Week 5 FastAPI deployment prototype
+
+Week 5 adds a local, container-ready FastAPI service for the fixed AMREB v2 pipeline. The primary endpoint is `POST /model-risk-evidence/query`; Swagger is served at `http://127.0.0.1:8000/docs`. Read-only catalog and example endpoints describe the synthetic benchmark without exposing reserved test answers.
+
+```bash
+./.venv/bin/uvicorn src.api:app --host 127.0.0.1 --port 8000
+./.venv/bin/python -m unittest discover -s tests -p 'test_api.py' -v
+./.venv/bin/python deployment/benchmark_api.py
+docker build -t amreb-api:week5 .
+```
+
+The verified Docker image calls Ollama through the configurable `OLLAMA_BASE_URL`. The selected production strategy is a private Azure deployment behind Azure API Management; the assignment delivers a tested local prototype and cloud-ready design, not a paid cloud deployment. See `deployment/README.md` for details.
+
+Week 5 deliverables:
+
+- [`deliverables/MSAI699_Week5_Deployment_Strategy_Report_Kalirajan_Natarajan.pdf`](deliverables/MSAI699_Week5_Deployment_Strategy_Report_Kalirajan_Natarajan.pdf)
+- [`deliverables/MSAI699_Week5_Deployment_Strategy_Report_Kalirajan_Natarajan.docx`](deliverables/MSAI699_Week5_Deployment_Strategy_Report_Kalirajan_Natarajan.docx)
+- `results/week5/` for verified benchmarks, QA results, and report figures
+- `screenshots/week5/` for executed Swagger evidence
+
 The final report is available at [`deliverables/MSAI699_Week3_Model_Selection_Tuning_Explainability_Kalirajan_Natarajan.pdf`](deliverables/MSAI699_Week3_Model_Selection_Tuning_Explainability_Kalirajan_Natarajan.pdf). A browser-friendly results summary is available at [`localhost_view/index.html`](localhost_view/index.html).
 
 ## Scale and balance
