@@ -11,6 +11,7 @@ Week 5 adds a local, container-ready FastAPI service for the fixed AMREB v2 pipe
 ./.venv/bin/python -m unittest discover -s tests -p 'test_api.py' -v
 ./.venv/bin/python deployment/benchmark_api.py
 docker build -t amreb-api:week5 .
+docker compose up -d --build
 ```
 
 The verified Docker image calls Ollama through the configurable `OLLAMA_BASE_URL`. The selected production strategy is a private Azure deployment behind Azure API Management; the assignment delivers a tested local prototype and cloud-ready design, not a paid cloud deployment. See `deployment/README.md` for details.
@@ -19,6 +20,7 @@ Week 5 deliverables:
 
 - [`deliverables/MSAI699_Week5_Deployment_Strategy_Report_Kalirajan_Natarajan.pdf`](deliverables/MSAI699_Week5_Deployment_Strategy_Report_Kalirajan_Natarajan.pdf)
 - [`deliverables/MSAI699_Week5_Deployment_Strategy_Report_Kalirajan_Natarajan.docx`](deliverables/MSAI699_Week5_Deployment_Strategy_Report_Kalirajan_Natarajan.docx)
+- [`deliverables/MSAI699_Week5_Complete_Deployment_Package_Kalirajan_Natarajan.zip`](deliverables/MSAI699_Week5_Complete_Deployment_Package_Kalirajan_Natarajan.zip) — complete standalone source, runtime artifacts, Docker files, tests, evidence, and reports
 - `results/week5/` for verified benchmarks, QA results, and report figures
 - `screenshots/week5/` for executed Swagger evidence
 
