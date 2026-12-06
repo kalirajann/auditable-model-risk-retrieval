@@ -1,6 +1,16 @@
 # Auditable Long-Memory Retrieval for Bank Model Risk Management
 
-This repository contains the executable Week 3 baseline and Week 4 model-optimization exercise for the MSAI 699 capstone project. It evaluates whether a local retrieval-and-answering system can find the right banking model-risk evidence, respect document versions and dates, resolve conflicts, cite its evidence, and abstain when the corpus does not support an answer.
+This repository contains the completed baseline, optimization, API integration, and final testing code for the MSAI 699 capstone project. It evaluates whether a local retrieval-and-answering system can find the right banking model-risk evidence, respect document versions and dates, resolve conflicts, cite its evidence, and abstain when the corpus does not support an answer.
+
+## Final code submission
+
+- [PDF repository guide](deliverables/MSAI699_Code_Repository_Readme_Kalirajan_Natarajan.pdf): repository link, source-file guide, environment commands, and execution evidence.
+- [Final technical report](deliverables/MSAI699_Final_Technical_Report_Kalirajan_Natarajan.pdf).
+- `results/week6/Week6_Test_Evidence_Executed.ipynb`: executed final evaluation evidence.
+- `run_week6_evaluation.py`: paired held-out retrieval comparison and optional reader evaluation.
+- `tests/`: 18 passing automated tests for retrieval, API scope, reader validation, and benchmark quality.
+
+The expanded benchmark has 1,440 documents and 10,800 questions; the final held-out evaluation covers 1,620 questions. In the saved paired comparison, model/date filtering removes cross-model and future-document contamination while preserving Recall@5 of 1.0 on the 1,296 answerable cases. These are synthetic benchmark results. See the report for reader failures and practical limits.
 
 ## Week 5 FastAPI deployment prototype
 

@@ -1,0 +1,25 @@
+/Users/kalirajannatarajan/.codex/.chatgpt-projects/g-p-690618110b38819199401f22042f4a18/capstone/auditable_model_risk_benchmark/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_catalog_reports_verified_dataset_counts (test_api.ApiTests.test_catalog_reports_verified_dataset_counts) ... ok
+test_examples_are_development_only_and_cover_all_categories (test_api.ApiTests.test_examples_are_development_only_and_cover_all_categories) ... ok
+test_health_reports_required_models (test_api.ApiTests.test_health_reports_required_models) ... ok
+test_no_eligible_evidence_skips_generation (test_api.ApiTests.test_no_eligible_evidence_skips_generation) ... ok
+test_openapi_exposes_project_aligned_routes (test_api.ApiTests.test_openapi_exposes_project_aligned_routes) ... ok
+test_scoped_retrieval_keeps_history_and_excludes_future_and_other_models (test_api.ApiTests.test_scoped_retrieval_keeps_history_and_excludes_future_and_other_models) ... ok
+test_unknown_model_id_fails_before_inference (test_api.ApiTests.test_unknown_model_id_fails_before_inference) ... ok
+test_dataset_sizes (test_baseline.BaselineTests.test_dataset_sizes) ... ok
+test_development_baseline_does_not_access_test (test_baseline.BaselineTests.test_development_baseline_does_not_access_test) ... ok
+test_retrieval_is_deterministic (test_baseline.BaselineTests.test_retrieval_is_deterministic) ... ok
+test_accepts_supplied_citation (test_reader.ReaderTests.test_accepts_supplied_citation) ... ok
+test_non_object_json_is_parse_error (test_reader.ReaderTests.test_non_object_json_is_parse_error) ... ok
+test_rejects_malformed_and_unsupported_answers (test_reader.ReaderTests.test_rejects_malformed_and_unsupported_answers) ... ok
+test_expanded_dataset_valid_and_isolated (test_week4.Week4QualityTests.test_expanded_dataset_valid_and_isolated) ... ok
+test_notebooks_executed_without_errors (test_week4.Week4QualityTests.test_notebooks_executed_without_errors) ... ok
+test_optimization_improved_dense_development_baseline (test_week4.Week4QualityTests.test_optimization_improved_dense_development_baseline) ... ok
+test_qa_checks_pass (test_week4.Week4QualityTests.test_qa_checks_pass) ... ok
+test_test_set_remained_reserved (test_week4.Week4QualityTests.test_test_set_remained_reserved) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.252s
+
+OK

@@ -27,6 +27,7 @@ from .local_pipeline import (
     _authority_score,
     _effective_on,
     _recency_score,
+    checked_reader_response,
     grounded_reader_local,
 )
 
@@ -150,8 +151,10 @@ class PipelineService:
         self.questions = load_jsonl(DATA_DIR / "questions.jsonl")
         self.docs_by_id = {row["document_id"]: row for row in self.documents}
         self.docs_by_model: dict[str, list[dict]] = {}
-        for row in self.documents:
+        self.indices_by_model: dict[str, list[int]] = {}
+        for index, row in enumerate(self.documents):
             self.docs_by_model.setdefault(row["model_id"], []).append(row)
+            self.indices_by_model.setdefault(row["model_id"], []).append(index)
 
         self.document_texts = [document_text(row) for row in self.documents]
         self.document_tokens = [set(tokenize(value)) for value in self.document_texts]
@@ -185,6 +188,16 @@ class PipelineService:
         model_name = self.model_name(request.model_id)
         query = f"{model_name}: {request.question}"
         query_embedding = self.ollama.embed(EMBEDDING_MODEL, ["search_query: " + query])[0]
+        result = self.rank_evidence(request, query_embedding)
+        result.latency_ms = round((time.perf_counter() - started) * 1000, 3)
+        return result
+
+    def rank_evidence(
+        self, request: QueryRequest, query_embedding: np.ndarray, *, scoped: bool = True
+    ) -> RetrievalResponse:
+        started = time.perf_counter()
+        model_name = self.model_name(request.model_id)
+        query = f"{model_name}: {request.question}"
         dense_scores = self.document_embeddings @ query_embedding
         query_lexical = self.vectorizer.transform([query])
         lexical_scores = (self.document_lexical @ query_lexical.T).toarray().ravel()
@@ -192,6 +205,13 @@ class PipelineService:
         dense_order = np.argsort(-dense_scores, kind="stable")[:30]
         lexical_order = np.argsort(-lexical_scores, kind="stable")[:20]
         candidates = list(dict.fromkeys([*dense_order.tolist(), *lexical_order.tolist()]))
+        if scoped:
+            as_of = request.as_of_date.isoformat()
+            # Retired records can still be needed for historical comparisons.
+            candidates = [
+                index for index in self.indices_by_model[request.model_id]
+                if self.documents[index]["effective_date"] <= as_of
+            ]
         dense_ranks = {int(index): rank + 1 for rank, index in enumerate(dense_order)}
         lexical_ranks = {int(index): rank + 1 for rank, index in enumerate(lexical_order)}
         query_tokens = set(tokenize(query))
@@ -220,7 +240,7 @@ class PipelineService:
             )
 
         feature_frame = pd.DataFrame(feature_rows, columns=FEATURES)
-        probabilities = self.ranker.predict_proba(feature_frame)[:, 1]
+        probabilities = self.ranker.predict_proba(feature_frame)[:, 1] if candidates else []
         ordered = sorted(
             zip(candidates, probabilities, strict=True),
             key=lambda item: (float(item[1]), float(dense_scores[item[0]])),
@@ -265,7 +285,7 @@ class PipelineService:
             evidence_docs,
             READER_MODEL,
             OLLAMA_URL,
-        )
+        ) if evidence_docs else checked_reader_response({}, set())
         return AnswerResponse(
             request_id=retrieval.request_id,
             answer=str(reader.get("answer", "")),
@@ -292,10 +312,10 @@ app = FastAPI(
     title="Auditable Model-Risk Evidence API",
     summary="Local, cloud-ready API for the AMREB banking model-risk retrieval system.",
     description=(
-        "This Week 5 prototype serves the fixed Nomic embedding model, Optuna-tuned random-forest "
+        "This prototype serves the fixed Nomic embedding model, Optuna-tuned random-forest "
         "ranker, and Qwen grounded reader through Ollama. All benchmark records are synthetic."
     ),
-    version="0.5.0",
+    version="0.6.0",
     lifespan=lifespan,
     contact={"name": "Kalirajan Natarajan"},
 )

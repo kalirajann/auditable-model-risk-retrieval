@@ -5,9 +5,10 @@ from __future__ import annotations
 import unittest
 from unittest.mock import patch
 
+import numpy as np
 from fastapi.testclient import TestClient
 
-from src.api import app
+from src.api import app, get_service
 
 
 class ApiTests(unittest.TestCase):
@@ -73,6 +74,37 @@ class ApiTests(unittest.TestCase):
             },
         )
         self.assertEqual(response.status_code, 404)
+
+    def test_scoped_retrieval_keeps_history_and_excludes_future_and_other_models(self):
+        pipeline = get_service()
+        vectors = np.zeros((1, pipeline.document_embeddings.shape[1]))
+        with patch.object(pipeline.ollama, "embed", return_value=vectors):
+            response = self.client.post("/retrieve", json={
+                "question": "Who was the model owner at this date?",
+                "model_id": "RCD01", "as_of_date": "2025-01-15", "top_k": 10,
+            })
+        self.assertEqual(response.status_code, 200)
+        ids = {row["document_id"] for row in response.json()["results"]}
+        self.assertIn("RCD01-CHR-v1", ids)
+        self.assertNotIn("RCD01-CHR-v2", ids)
+        for doc_id in ids:
+            self.assertEqual(pipeline.docs_by_id[doc_id]["model_id"], "RCD01")
+            self.assertLessEqual(pipeline.docs_by_id[doc_id]["effective_date"], "2025-01-15")
+
+    def test_no_eligible_evidence_skips_generation(self):
+        pipeline = get_service()
+        vectors = np.zeros((1, pipeline.document_embeddings.shape[1]))
+        with patch.object(pipeline.ollama, "embed", return_value=vectors), patch(
+            "src.api.grounded_reader_local"
+        ) as reader:
+            response = self.client.post("/model-risk-evidence/query", json={
+                "question": "Who was the model owner at this date?",
+                "model_id": "RCD01", "as_of_date": "1900-01-01",
+            })
+        reader.assert_not_called()
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.json()["abstained"])
+        self.assertEqual(response.json()["evidence"], [])
 
 
 if __name__ == "__main__":

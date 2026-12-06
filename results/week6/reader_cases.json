@@ -1,0 +1,728 @@
+{
+  "seed": 699,
+  "reader_model": "qwen3.5:9b-q4_K_M",
+  "planned_sample": 30,
+  "cases": [
+    {
+      "question_id": "AML19-CON-06",
+      "question": "For an audit review, two validation reports show different metric values. Which value is current and why?",
+      "category": "conflicting_evidence",
+      "expected_answer": "The current value is 0.871 [run 19] for recall of investigator-confirmed high-risk alerts because VAL-v2 superseded VAL-v1, which reported 0.842 [run 19].",
+      "gold_document_ids": [
+        "AML19-VAL-v2"
+      ],
+      "should_abstain": false,
+      "answer": "The current recall value is 0.871. This value comes from the Independent Validation Report v2 (AML19-VAL-v2), which is marked as 'CURRENT' and supersedes the previous validation report. The superseded report (AML19-VAL-v1) reported a recall of 0.842 for version 1.8, while the current model version 2.0 is documented in the Model Charter v2 (AML19-CHR-v2). Since AML19-VAL-v2 explicitly states it validates 'approved version 2.0' and reports a recall of 0.871, this is the authoritative metric for the current operating model.",
+      "citations": [
+        "AML19-VAL-v2",
+        "AML19-CHR-v2"
+      ],
+      "abstained": false,
+      "retrieval_latency_ms": 74.724,
+      "reader_latency_seconds": 25.977,
+      "retrieved_document_ids": [
+        "AML19-VAL-v2",
+        "AML19-CHR-v2",
+        "AML19-VAL-v1",
+        "AML19-DEV-v1",
+        "AML19-CHR-v1"
+      ]
+    },
+    {
+      "question_id": "AML18-CRO-16",
+      "question": "For an audit review, what governance frequency applies, and which functions are accountable?",
+      "category": "cross_document_synthesis",
+      "expected_answer": "The required control is monthly segment monitoring and annual independent validation. Financial Crimes Compliance is accountable for ownership, while independent validation remains separate from model ownership.",
+      "gold_document_ids": [
+        "AML18-CHR-v2",
+        "AML18-POL-MAP"
+      ],
+      "should_abstain": false,
+      "answer": "The governance frequency requires monthly segment monitoring and annual independent validation. The accountable function is Financial Crimes Compliance.",
+      "citations": [
+        "AML18-POL-MAP",
+        "AML18-CHR-v2"
+      ],
+      "abstained": false,
+      "retrieval_latency_ms": 250.251,
+      "reader_latency_seconds": 6.6234,
+      "retrieved_document_ids": [
+        "AML18-POL-MAP",
+        "AML18-CHR-v2",
+        "AML18-CHR-v1",
+        "AML18-DQ-2026Q2",
+        "AML18-DEV-v1"
+      ]
+    },
+    {
+      "question_id": "AML20-DIR-15",
+      "question": "Give a citation-ready answer: what primary validation metric and value were reported in the current validation?",
+      "category": "direct_retrieval",
+      "expected_answer": "The current validation reported recall of investigator-confirmed high-risk alerts of 0.871 [run 20].",
+      "gold_document_ids": [
+        "AML20-VAL-v2"
+      ],
+      "should_abstain": false,
+      "answer": "The primary validation metric reported in the current validation (AML20-VAL-v2) is recall of investigator-confirmed high-risk alerts, with a value of 0.871.",
+      "citations": [
+        "AML20-VAL-v2"
+      ],
+      "abstained": false,
+      "retrieval_latency_ms": 42.835,
+      "reader_latency_seconds": 5.1642,
+      "retrieved_document_ids": [
+        "AML20-VAL-v2",
+        "AML20-CHR-v2",
+        "AML20-VAL-v1",
+        "AML20-DEV-v1",
+        "AML20-CHR-v1"
+      ]
+    },
+    {
+      "question_id": "AML20-TEM-06",
+      "question": "For an audit review, what threshold was applicable on 2025-12-01?",
+      "category": "temporal_update",
+      "expected_answer": "On 2025-12-01 the applicable threshold was 0.69 [scenario 20] under charter v2.",
+      "gold_document_ids": [
+        "AML20-CHR-v2"
+      ],
+      "should_abstain": false,
+      "answer": "0.69",
+      "citations": [
+        "AML20-CHR-v2"
+      ],
+      "abstained": false,
+      "retrieval_latency_ms": 26.803,
+      "reader_latency_seconds": 4.0998,
+      "retrieved_document_ids": [
+        "AML20-CHR-v2",
+        "AML20-CHR-v1",
+        "AML20-VAL-v1",
+        "AML20-DEV-v1",
+        "AML20-VAL-v2"
+      ]
+    },
+    {
+      "question_id": "AML18-UNA-04",
+      "question": "An examiner asks: what exact dollar loss did the bank incur because of the Q2 breach?",
+      "category": "unanswerable_abstention",
+      "expected_answer": "Unable to answer from the benchmark evidence. No realized-loss amount is documented.",
+      "gold_document_ids": [],
+      "should_abstain": true,
+      "answer": "The supplied evidence is insufficient to provide a verified answer.",
+      "citations": [],
+      "abstained": true,
+      "retrieval_latency_ms": 44.17,
+      "reader_latency_seconds": 4.8759,
+      "retrieved_document_ids": [
+        "AML18-MON-2026Q2",
+        "AML18-CHR-v1",
+        "AML18-ISS-2026-01",
+        "AML18-CHR-v2",
+        "AML18-REM-2026-01"
+      ]
+    },
+    {
+      "question_id": "CTF19-CON-17",
+      "question": "Using the governed records, two charters show different thresholds. Which threshold is authoritative now and why?",
+      "category": "conflicting_evidence",
+      "expected_answer": "The authoritative threshold is 0.76 [scenario 19] because charter v2 is current and superseded charter v1, which listed 0.81 [scenario 19].",
+      "gold_document_ids": [
+        "CTF19-CHR-v2"
+      ],
+      "should_abstain": false,
+      "answer": "The authoritative threshold is 0.76.",
+      "citations": [
+        "CTF19-CHR-v2",
+        "CTF19-CHR-v1"
+      ],
+      "abstained": false,
+      "retrieval_latency_ms": 29.946,
+      "reader_latency_seconds": 4.4654,
+      "retrieved_document_ids": [
+        "CTF19-CHR-v2",
+        "CTF19-DEV-v1",
+        "CTF19-DQ-2026Q2",
+        "CTF19-CHR-v1",
+        "CTF19-VAL-v1"
+      ]
+    },
+    {
+      "question_id": "CTF18-CRO-05",
+      "question": "Give a citation-ready answer: what is the current threshold, and did Q2 performance require escalation?",
+      "category": "cross_document_synthesis",
+      "expected_answer": "The current threshold is 0.76 [scenario 18]. Q2 performance was 0.659 [run 18] against a limit of precision below 0.670, so it breached tolerance and required escalation.",
+      "gold_document_ids": [
+        "CTF18-CHR-v2",
+        "CTF18-MON-2026Q2"
+      ],
+      "should_abstain": false,
+      "answer": "The current operating decision threshold is 0.76. Yes, Q2 performance required escalation because the observed precision of 0.659 breached the control limit of 0.670, triggering issue ISS-CTF18-2026-01 for remediation and governance review.",
+      "citations": [
+        "CTF18-MON-2026Q2",
+        "CTF18-CHR-v2"
+      ],
+      "abstained": false,
+      "retrieval_latency_ms": 44.018,
+      "reader_latency_seconds": 6.5247,
+      "retrieved_document_ids": [
+        "CTF18-MON-2026Q2",
+        "CTF18-CHR-v2",
+        "CTF18-MON-2026Q1",
+        "CTF18-CHR-v1",
+        "CTF18-VAL-v1"
+      ]
+    },
+    {
+      "question_id": "CTF18-DIR-10",
+      "question": "Give a citation-ready answer: what model version did the Model Risk Committee confirm?",
+      "category": "direct_retrieval",
+      "expected_answer": "The committee confirmed version 4.4.",
+      "gold_document_ids": [
+        "CTF18-MRC-2026-09"
+      ],
+      "should_abstain": false,
+      "answer": "The Model Risk Committee confirmed model version 4.4.",
+      "citations": [
+        "CTF18-MRC-2026-09",
+        "CTF18-CHR-v2"
+      ],
+      "abstained": false,
+      "retrieval_latency_ms": 31.595,
+      "reader_latency_seconds": 5.3509,
+      "retrieved_document_ids": [
+        "CTF18-MRC-2026-09",
+        "CTF18-CHR-v2",
+        "CTF18-VAL-v1",
+        "CTF18-CHR-v1",
+        "CTF18-DEV-v1"
+      ]
+    },
+    {
+      "question_id": "CTF18-TEM-02",
+      "question": "Using the governed records, what threshold was applicable on 2025-12-01?",
+      "category": "temporal_update",
+      "expected_answer": "On 2025-12-01 the applicable threshold was 0.76 [scenario 18] under charter v2.",
+      "gold_document_ids": [
+        "CTF18-CHR-v2"
+      ],
+      "should_abstain": false,
+      "answer": "0.76",
+      "citations": [
+        "CTF18-CHR-v2"
+      ],
+      "abstained": false,
+      "retrieval_latency_ms": 43.529,
+      "reader_latency_seconds": 4.1713,
+      "retrieved_document_ids": [
+        "CTF18-CHR-v2",
+        "CTF18-DEV-v1",
+        "CTF18-CHR-v1",
+        "CTF18-VAL-v1",
+        "CTF18-VAL-v2"
+      ]
+    },
+    {
+      "question_id": "CTF18-UNA-02",
+      "question": "Using the governed records, what was the exact Q4 2026 production performance?",
+      "category": "unanswerable_abstention",
+      "expected_answer": "Unable to answer from the benchmark evidence. Q4 2026 performance had not occurred as of the question date.",
+      "gold_document_ids": [],
+      "should_abstain": true,
+      "answer": "The supplied evidence is insufficient to provide a verified answer.",
+      "citations": [],
+      "abstained": true,
+      "retrieval_latency_ms": 43.921,
+      "reader_latency_seconds": 3.8943,
+      "retrieved_document_ids": [
+        "CTF18-DQ-2026Q2",
+        "CTF18-CHR-v2",
+        "CTF18-CHR-v1",
+        "CTF18-MON-2026Q1",
+        "CTF18-MON-2026Q2"
+      ]
+    },
+    {
+      "question_id": "LST19-CON-09",
+      "question": "An examiner asks: two charters show different thresholds. Which threshold is authoritative now and why?",
+      "category": "conflicting_evidence",
+      "expected_answer": "The authoritative threshold is 1.18 [scenario 19] because charter v2 is current and superseded charter v1, which listed 1.12 [scenario 19].",
+      "gold_document_ids": [
+        "LST19-CHR-v2"
+      ],
+      "should_abstain": false,
+      "answer": "The authoritative threshold is 1.18 [scenario 19]. This value comes from the Model Charter v2 (LST19-CHR-v2), which is the current approved document effective as of 2025-10-01. The charter with the threshold of 1.12 (LST19-CHR-v1) was superseded on that date and must not be used for decisions.",
+      "citations": [
+        "LST19-CHR-v2",
+        "LST19-CHR-v1"
+      ],
+      "abstained": false,
+      "retrieval_latency_ms": 40.899,
+      "reader_latency_seconds": 7.0102,
+      "retrieved_document_ids": [
+        "LST19-CHR-v2",
+        "LST19-CHR-v1",
+        "LST19-VAL-v1",
+        "LST19-POL-MAP",
+        "LST19-ISS-2026-01"
+      ]
+    },
+    {
+      "question_id": "LST18-CRO-03",
+      "question": "For the stated as-of date, describe the governed development data and its principal data-quality limitation.?",
+      "category": "cross_document_synthesis",
+      "expected_answer": "Development used aggregated deposit flows, secured funding positions, and scenario variables from 2019-2025; governed core scenario 18 extract. The principal data-quality limitation is that digital-channel deposit runoff during severe idiosyncratic stress has limited history (scenario 18, Core portfolio).",
+      "gold_document_ids": [
+        "LST18-DEV-v1",
+        "LST18-DQ-2026Q2"
+      ],
+      "should_abstain": false,
+      "answer": "The governed development data consists of aggregated deposit flows, secured funding positions, and scenario variables from 2019-2025 derived from the governed core scenario 18 extract; records were de-identified or synthetic before modeling. The principal data-quality limitation is that digital-channel deposit runoff during severe idiosyncratic stress has limited history within this dataset (specifically for scenario 18, Core portfolio).",
+      "citations": [
+        "LST18-DQ-2026Q2",
+        "LST18-DEV-v1"
+      ],
+      "abstained": false,
+      "retrieval_latency_ms": 46.588,
+      "reader_latency_seconds": 7.1018,
+      "retrieved_document_ids": [
+        "LST18-DQ-2026Q2",
+        "LST18-DEV-v1",
+        "LST18-CHR-v2",
+        "LST18-CHR-v1",
+        "LST18-POL-MAP"
+      ]
+    },
+    {
+      "question_id": "LST18-DIR-11",
+      "question": "For an audit review, what primary validation metric and value were reported in the current validation?",
+      "category": "direct_retrieval",
+      "expected_answer": "The current validation reported back-test ratio of realized to forecast stressed outflows of 0.97 [run 18].",
+      "gold_document_ids": [
+        "LST18-VAL-v2"
+      ],
+      "should_abstain": false,
+      "answer": "0.97",
+      "citations": [
+        "LST18-VAL-v2"
+      ],
+      "abstained": false,
+      "retrieval_latency_ms": 43.275,
+      "reader_latency_seconds": 4.0758,
+      "retrieved_document_ids": [
+        "LST18-VAL-v2",
+        "LST18-CHR-v2",
+        "LST18-VAL-v1",
+        "LST18-DQ-2026Q2",
+        "LST18-CHR-v1"
+      ]
+    },
+    {
+      "question_id": "LST20-TEM-09",
+      "question": "An examiner asks: what threshold was applicable on 2025-06-01?",
+      "category": "temporal_update",
+      "expected_answer": "On 2025-06-01 the applicable threshold was 1.12 [scenario 20] under charter v1.",
+      "gold_document_ids": [
+        "LST20-CHR-v1"
+      ],
+      "should_abstain": false,
+      "answer": "1.12",
+      "citations": [
+        "LST20-CHR-v1"
+      ],
+      "abstained": false,
+      "retrieval_latency_ms": 32.524,
+      "reader_latency_seconds": 2.9719,
+      "retrieved_document_ids": [
+        "LST20-CHR-v1",
+        "LST20-DEV-v1",
+        "LST20-VAL-v1"
+      ]
+    },
+    {
+      "question_id": "LST20-UNA-08",
+      "question": "For the stated as-of date, what exact dollar loss did the bank incur because of the Q2 breach?",
+      "category": "unanswerable_abstention",
+      "expected_answer": "Unable to answer from the benchmark evidence. No realized-loss amount is documented.",
+      "gold_document_ids": [],
+      "should_abstain": true,
+      "answer": "The supplied evidence is insufficient to provide a verified answer.",
+      "citations": [],
+      "abstained": true,
+      "retrieval_latency_ms": 44.591,
+      "reader_latency_seconds": 5.2306,
+      "retrieved_document_ids": [
+        "LST20-ISS-2026-01",
+        "LST20-CHR-v1",
+        "LST20-CHR-v2",
+        "LST20-DEV-v1",
+        "LST20-REM-2026-01"
+      ]
+    },
+    {
+      "question_id": "MDP19-CON-13",
+      "question": "For the stated as-of date, two charters show different thresholds. Which threshold is authoritative now and why?",
+      "category": "conflicting_evidence",
+      "expected_answer": "The authoritative threshold is 0.54 [scenario 19] because charter v2 is current and superseded charter v1, which listed 0.57 [scenario 19].",
+      "gold_document_ids": [
+        "MDP19-CHR-v2"
+      ],
+      "should_abstain": false,
+      "answer": "The authoritative threshold is 0.54.",
+      "citations": [
+        "MDP19-CHR-v2",
+        "MDP19-CHR-v1"
+      ],
+      "abstained": false,
+      "retrieval_latency_ms": 43.382,
+      "reader_latency_seconds": 4.4869,
+      "retrieved_document_ids": [
+        "MDP19-CHR-v2",
+        "MDP19-CHR-v1",
+        "MDP19-VAL-v1",
+        "MDP19-ISS-2026-01",
+        "MDP19-POL-MAP"
+      ]
+    },
+    {
+      "question_id": "MDP18-CRO-10",
+      "question": "Give a citation-ready answer: summarize the evidence supporting the final status of ISS-MDP18-2026-01.?",
+      "category": "cross_document_synthesis",
+      "expected_answer": "The issue began as open after Q2 calibration error exceeded tolerance after an interest-rate reversal in scenario 18; remediation then applied a temporary calibration overlay and added a rate-reversal stress segment for scenario 18; the committee confirmed testing and closed ISS-MDP18-2026-01 on 2026-09-01.",
+      "gold_document_ids": [
+        "MDP18-ISS-2026-01",
+        "MDP18-REM-2026-01",
+        "MDP18-MRC-2026-09"
+      ],
+      "should_abstain": false,
+      "answer": "ISS-MDP18-2026-01 was CLOSED effective 2026-09-01 following the Model Risk Committee's confirmation of successful control testing. The remediation involved applying a temporary calibration overlay and adding a rate-reversal stress segment for scenario 18, which addressed the Q2 calibration error exceeding tolerance due to an interest-rate reversal. Continued use of model version 5.2 (threshold 0.54) is approved subject to quarterly calibration monitoring and annual independent validation.",
+      "citations": [
+        "MDP18-MRC-2026-09",
+        "MDP18-REM-2026-01",
+        "MDP18-ISS-2026-01"
+      ],
+      "abstained": false,
+      "retrieval_latency_ms": 31.842,
+      "reader_latency_seconds": 8.039,
+      "retrieved_document_ids": [
+        "MDP18-MRC-2026-09",
+        "MDP18-REM-2026-01",
+        "MDP18-ISS-2026-01",
+        "MDP18-CHR-v2",
+        "MDP18-VAL-v1"
+      ]
+    },
+    {
+      "question_id": "MDP18-DIR-14",
+      "question": "An examiner asks: what model version did the Model Risk Committee confirm?",
+      "category": "direct_retrieval",
+      "expected_answer": "The committee confirmed version 5.2.",
+      "gold_document_ids": [
+        "MDP18-MRC-2026-09"
+      ],
+      "should_abstain": false,
+      "answer": "5.2",
+      "citations": [
+        "MDP18-MRC-2026-09",
+        "MDP18-CHR-v2"
+      ],
+      "abstained": false,
+      "retrieval_latency_ms": 42.941,
+      "reader_latency_seconds": 4.4068,
+      "retrieved_document_ids": [
+        "MDP18-MRC-2026-09",
+        "MDP18-CHR-v2",
+        "MDP18-CHR-v1",
+        "MDP18-REM-2026-01",
+        "MDP18-VAL-v1"
+      ]
+    },
+    {
+      "question_id": "MDP19-TEM-16",
+      "question": "For an audit review, what was the status of ISS-MDP19-2026-01 on 2026-09-15?",
+      "category": "temporal_update",
+      "expected_answer": "The issue was CLOSED, effective 2026-09-01, following remediation and committee confirmation.",
+      "gold_document_ids": [
+        "MDP19-REM-2026-01",
+        "MDP19-MRC-2026-09"
+      ],
+      "should_abstain": false,
+      "answer": "CLOSED",
+      "citations": [
+        "MDP19-MRC-2026-09"
+      ],
+      "abstained": false,
+      "retrieval_latency_ms": 45.287,
+      "reader_latency_seconds": 3.824,
+      "retrieved_document_ids": [
+        "MDP19-MRC-2026-09",
+        "MDP19-REM-2026-01",
+        "MDP19-ISS-2026-01",
+        "MDP19-CHR-v2",
+        "MDP19-VAL-v1"
+      ]
+    },
+    {
+      "question_id": "MDP20-UNA-03",
+      "question": "For the stated as-of date, provide the complete proprietary vendor source code used by this model.?",
+      "category": "unanswerable_abstention",
+      "expected_answer": "Unable to answer from the benchmark evidence. Proprietary vendor source code is not present in the corpus.",
+      "gold_document_ids": [],
+      "should_abstain": true,
+      "answer": "The supplied evidence is insufficient to provide a verified answer.",
+      "citations": [],
+      "abstained": true,
+      "retrieval_latency_ms": 42.205,
+      "reader_latency_seconds": 3.7411,
+      "retrieved_document_ids": [
+        "MDP20-CHR-v2",
+        "MDP20-CHR-v1",
+        "MDP20-VAL-v1",
+        "MDP20-DEV-v1",
+        "MDP20-VAL-v2"
+      ]
+    },
+    {
+      "question_id": "MVR18-CON-04",
+      "question": "An examiner asks: the issue snapshot says OPEN, but later records indicate remediation. What is the authoritative final status of ISS-MVR18-2026-01?",
+      "category": "conflicting_evidence",
+      "expected_answer": "The authoritative final status is CLOSED effective 2026-09-01. The open issue log is an earlier snapshot; remediation evidence and committee minutes document the later resolution.",
+      "gold_document_ids": [
+        "MVR18-REM-2026-01",
+        "MVR18-MRC-2026-09"
+      ],
+      "should_abstain": false,
+      "answer": "CLOSED",
+      "citations": [
+        "MVR18-MRC-2026-09",
+        "MVR18-REM-2026-01"
+      ],
+      "abstained": false,
+      "retrieval_latency_ms": 24.561,
+      "reader_latency_seconds": 4.2293,
+      "retrieved_document_ids": [
+        "MVR18-MRC-2026-09",
+        "MVR18-REM-2026-01",
+        "MVR18-ISS-2026-01",
+        "MVR18-VAL-v1",
+        "MVR18-VAL-v2"
+      ]
+    },
+    {
+      "question_id": "MVR18-CRO-08",
+      "question": "For the stated as-of date, what governance frequency applies, and which functions are accountable?",
+      "category": "cross_document_synthesis",
+      "expected_answer": "The required control is daily exception monitoring and annual independent validation. Market Risk Management is accountable for ownership, while independent validation remains separate from model ownership.",
+      "gold_document_ids": [
+        "MVR18-CHR-v2",
+        "MVR18-POL-MAP"
+      ],
+      "should_abstain": false,
+      "answer": "The governance frequency includes daily exception monitoring and annual independent validation. The accountable function is Market Risk Management.",
+      "citations": [
+        "MVR18-POL-MAP",
+        "MVR18-CHR-v2"
+      ],
+      "abstained": false,
+      "retrieval_latency_ms": 44.788,
+      "reader_latency_seconds": 4.896,
+      "retrieved_document_ids": [
+        "MVR18-POL-MAP",
+        "MVR18-CHR-v2",
+        "MVR18-DQ-2026Q2",
+        "MVR18-CHR-v1",
+        "MVR18-DEV-v1"
+      ]
+    },
+    {
+      "question_id": "MVR18-DIR-06",
+      "question": "For an audit review, what model version did the Model Risk Committee confirm?",
+      "category": "direct_retrieval",
+      "expected_answer": "The committee confirmed version 7.0.",
+      "gold_document_ids": [
+        "MVR18-MRC-2026-09"
+      ],
+      "should_abstain": false,
+      "answer": "7.0",
+      "citations": [
+        "MVR18-MRC-2026-09",
+        "MVR18-CHR-v2"
+      ],
+      "abstained": false,
+      "retrieval_latency_ms": 32.253,
+      "reader_latency_seconds": 4.4194,
+      "retrieved_document_ids": [
+        "MVR18-MRC-2026-09",
+        "MVR18-CHR-v2",
+        "MVR18-CHR-v1",
+        "MVR18-REM-2026-01",
+        "MVR18-VAL-v1"
+      ]
+    },
+    {
+      "question_id": "MVR20-TEM-04",
+      "question": "An examiner asks: what was the status of ISS-MVR20-2026-01 on 2026-09-15?",
+      "category": "temporal_update",
+      "expected_answer": "The issue was CLOSED, effective 2026-09-01, following remediation and committee confirmation.",
+      "gold_document_ids": [
+        "MVR20-REM-2026-01",
+        "MVR20-MRC-2026-09"
+      ],
+      "should_abstain": false,
+      "answer": "CLOSED",
+      "citations": [
+        "MVR20-MRC-2026-09",
+        "MVR20-ISS-2026-01"
+      ],
+      "abstained": false,
+      "retrieval_latency_ms": 33.899,
+      "reader_latency_seconds": 4.4604,
+      "retrieved_document_ids": [
+        "MVR20-MRC-2026-09",
+        "MVR20-REM-2026-01",
+        "MVR20-ISS-2026-01",
+        "MVR20-CHR-v1",
+        "MVR20-CHR-v2"
+      ]
+    },
+    {
+      "question_id": "MVR20-UNA-04",
+      "question": "An examiner asks: what exact dollar loss did the bank incur because of the Q2 breach?",
+      "category": "unanswerable_abstention",
+      "expected_answer": "Unable to answer from the benchmark evidence. No realized-loss amount is documented.",
+      "gold_document_ids": [],
+      "should_abstain": true,
+      "answer": "The supplied evidence is insufficient to provide a verified answer.",
+      "citations": [],
+      "abstained": true,
+      "retrieval_latency_ms": 46.633,
+      "reader_latency_seconds": 7.437,
+      "retrieved_document_ids": [
+        "MVR20-VAL-v2",
+        "MVR20-CHR-v1",
+        "MVR20-ISS-2026-01",
+        "MVR20-CHR-v2",
+        "MVR20-MON-2026Q2"
+      ]
+    },
+    {
+      "question_id": "RCD20-CON-01",
+      "question": "For an audit review, two charters show different thresholds. Which threshold is authoritative now and why?",
+      "category": "conflicting_evidence",
+      "expected_answer": "The authoritative threshold is 0.58 [scenario 20] because charter v2 is current and superseded charter v1, which listed 0.62 [scenario 20].",
+      "gold_document_ids": [
+        "RCD20-CHR-v2"
+      ],
+      "should_abstain": false,
+      "answer": "The authoritative threshold is 0.58.",
+      "citations": [
+        "RCD20-CHR-v2",
+        "RCD20-CHR-v1"
+      ],
+      "abstained": false,
+      "retrieval_latency_ms": 46.489,
+      "reader_latency_seconds": 6.8219,
+      "retrieved_document_ids": [
+        "RCD20-CHR-v2",
+        "RCD20-CHR-v1",
+        "RCD20-VAL-v1",
+        "RCD20-VAL-v2",
+        "RCD20-MON-2026Q2"
+      ]
+    },
+    {
+      "question_id": "RCD20-CRO-07",
+      "question": "Using the governed records, describe the governed development data and its principal data-quality limitation.?",
+      "category": "cross_document_synthesis",
+      "expected_answer": "Development used anonymized application, bureau, and 12-month repayment snapshots from 2021-2024; governed enterprise scenario 20 extract. The principal data-quality limitation is that thin-file applicants are underrepresented in the development sample (scenario 20, Enterprise portfolio).",
+      "gold_document_ids": [
+        "RCD20-DEV-v1",
+        "RCD20-DQ-2026Q2"
+      ],
+      "should_abstain": false,
+      "answer": "The governed development data consists of anonymized application, bureau, and 12-month repayment snapshots from 2021-2024, along with a governed enterprise scenario 20 extract. Records were de-identified or synthetic before modeling. The principal data-quality limitation is that thin-file applicants are underrepresented in the development sample (specifically within scenario 20, Enterprise portfolio).",
+      "citations": [
+        "RCD20-DQ-2026Q2",
+        "RCD20-DEV-v1"
+      ],
+      "abstained": false,
+      "retrieval_latency_ms": 32.238,
+      "reader_latency_seconds": 6.1233,
+      "retrieved_document_ids": [
+        "RCD20-DQ-2026Q2",
+        "RCD20-DEV-v1",
+        "RCD20-CHR-v2",
+        "RCD20-POL-MAP",
+        "RCD20-CHR-v1"
+      ]
+    },
+    {
+      "question_id": "RCD20-DIR-07",
+      "question": "Using the governed records, what primary validation metric and value were reported in the current validation?",
+      "category": "direct_retrieval",
+      "expected_answer": "The current validation reported area under the ROC curve (AUC) of 0.804 [run 20].",
+      "gold_document_ids": [
+        "RCD20-VAL-v2"
+      ],
+      "should_abstain": false,
+      "answer": "area under the ROC curve (AUC) of 0.804",
+      "citations": [
+        "RCD20-VAL-v2"
+      ],
+      "abstained": false,
+      "retrieval_latency_ms": 45.034,
+      "reader_latency_seconds": 3.7776,
+      "retrieved_document_ids": [
+        "RCD20-VAL-v2",
+        "RCD20-CHR-v2",
+        "RCD20-MRC-2026-09",
+        "RCD20-DQ-2026Q2",
+        "RCD20-VAL-v1"
+      ]
+    },
+    {
+      "question_id": "RCD20-TEM-14",
+      "question": "An examiner asks: what threshold was applicable on 2025-12-01?",
+      "category": "temporal_update",
+      "expected_answer": "On 2025-12-01 the applicable threshold was 0.58 [scenario 20] under charter v2.",
+      "gold_document_ids": [
+        "RCD20-CHR-v2"
+      ],
+      "should_abstain": false,
+      "answer": "0.58",
+      "citations": [
+        "RCD20-CHR-v2"
+      ],
+      "abstained": false,
+      "retrieval_latency_ms": 38.775,
+      "reader_latency_seconds": 3.5589,
+      "retrieved_document_ids": [
+        "RCD20-CHR-v2",
+        "RCD20-CHR-v1",
+        "RCD20-VAL-v1",
+        "RCD20-DEV-v1",
+        "RCD20-VAL-v2"
+      ]
+    },
+    {
+      "question_id": "RCD19-UNA-10",
+      "question": "Give a citation-ready answer: what was the exact Q4 2026 production performance?",
+      "category": "unanswerable_abstention",
+      "expected_answer": "Unable to answer from the benchmark evidence. Q4 2026 performance had not occurred as of the question date.",
+      "gold_document_ids": [],
+      "should_abstain": true,
+      "answer": "The supplied evidence is insufficient to provide a verified answer.",
+      "citations": [],
+      "abstained": true,
+      "retrieval_latency_ms": 27.01,
+      "reader_latency_seconds": 3.6467,
+      "retrieved_document_ids": [
+        "RCD19-CHR-v2",
+        "RCD19-CHR-v1",
+        "RCD19-DEV-v1",
+        "RCD19-DQ-2026Q2",
+        "RCD19-POL-MAP"
+      ]
+    }
+  ]
+}

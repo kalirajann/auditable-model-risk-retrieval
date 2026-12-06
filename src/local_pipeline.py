@@ -76,6 +76,8 @@ class OllamaClient:
             parsed = json.loads(text)
         except json.JSONDecodeError:
             parsed = {"answer": text, "citations": [], "abstained": False, "parse_error": True}
+        if not isinstance(parsed, dict):
+            parsed = {"parse_error": True}
         parsed["latency_seconds"] = round(elapsed, 4)
         parsed["prompt_eval_count"] = response.get("prompt_eval_count")
         parsed["eval_count"] = response.get("eval_count")
@@ -135,6 +137,31 @@ class OllamaEmbeddingRetriever:
         ]
 
 
+def checked_reader_response(parsed: dict, evidence_ids: set[str]) -> dict:
+    """Return a cited answer or abstain when the reader output fails validation."""
+    answer = parsed.get("answer")
+    citations = parsed.get("citations")
+    if (
+        parsed.get("abstained") is False
+        and not parsed.get("parse_error")
+        and isinstance(answer, str)
+        and answer.strip()
+        and isinstance(citations, list)
+        and citations
+        and all(isinstance(value, str) and value.strip().strip("[]").strip() in evidence_ids
+                for value in citations)
+    ):
+        return {**parsed, "answer": answer.strip(), "citations": list(dict.fromkeys(
+            value.strip().strip("[]").strip() for value in citations
+        ))}
+    return {
+        **parsed,
+        "answer": "The supplied evidence is insufficient to provide a verified answer.",
+        "citations": [],
+        "abstained": True,
+    }
+
+
 def grounded_reader_local(
     question: dict,
     retrieved_docs: list[dict],
@@ -155,16 +182,7 @@ Return JSON with exactly these keys: answer, citations, abstained.
 - Respect effective dates. Prefer current, approved, authoritative records over superseded records.
 - Do not add facts from general knowledge."""
     parsed, _ = OllamaClient(base_url).generate_json(model, prompt)
-    parsed.setdefault("answer", "")
-    parsed.setdefault("citations", [])
-    parsed.setdefault("abstained", False)
-    parsed["citations"] = [
-        str(item).strip().strip("[]").strip()
-        for item in parsed["citations"]
-        if isinstance(item, (str, int)) and str(item).strip().strip("[]").strip()
-    ]
-    parsed["abstained"] = bool(parsed["abstained"])
-    return parsed
+    return checked_reader_response(parsed, {doc["document_id"] for doc in retrieved_docs})
 
 
 def evaluate_reader(rows: list[dict]) -> dict:
